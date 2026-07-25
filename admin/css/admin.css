@@ -1,0 +1,208 @@
+/* Admin Panel Styles - The Happy Oven */
+:root {
+    --admin-sidebar: #3D2614;
+    --admin-sidebar-hover: #5C3A21;
+    --admin-accent: #E89B5C;
+    --admin-bg: #FBF6EE;
+    --admin-card: #FFFFFF;
+    --admin-text: #3D2614;
+    --admin-muted: #7A6352;
+    --admin-border: #E8D9C8;
+    --font-ui: 'Nunito', system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+}
+
+body.admin-body {
+    font-family: var(--font-ui);
+    background: var(--admin-bg);
+    color: var(--admin-text);
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 260px;
+    background: var(--admin-sidebar);
+    min-height: 100vh;
+    position: fixed;
+    left: 0; top: 0;
+    z-index: 1000;
+    transition: transform 0.3s;
+    overflow-y: auto;
+}
+.admin-sidebar .brand {
+    padding: 1.5rem;
+    color: #F5D76E;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.admin-sidebar .nav-link {
+    color: rgba(255,255,255,0.75);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: #fff;
+    background: var(--admin-sidebar-hover);
+    border-left-color: var(--admin-accent);
+}
+.admin-sidebar .nav-section {
+    padding: 1rem 1.5rem 0.35rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    font-weight: 700;
+}
+
+.admin-main {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+.admin-topbar {
+    background: var(--admin-card);
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(92,58,33,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.admin-content { padding: 1.5rem; }
+
+.stat-card {
+    background: var(--admin-card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(92,58,33,0.06);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    border-left: 4px solid var(--admin-accent);
+}
+.stat-card .stat-icon {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: #F5EDE0;
+    color: var(--admin-accent);
+}
+.stat-card .stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--admin-text);
+    line-height: 1.2;
+}
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: var(--admin-muted);
+    font-weight: 600;
+}
+
+.admin-card {
+    background: var(--admin-card);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(92,58,33,0.06);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.admin-card h5 {
+    font-family: var(--font-display);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.btn-admin {
+    background: var(--admin-accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.btn-admin:hover { background: #D4803A; color: #fff; }
+.btn-admin-outline {
+    background: transparent;
+    color: var(--admin-accent);
+    border: 1.5px solid var(--admin-accent);
+    border-radius: 8px;
+    padding: 0.45rem 1.25rem;
+    font-weight: 700;
+}
+.btn-admin-outline:hover { background: var(--admin-accent); color: #fff; }
+
+.table-admin th {
+    background: #F5EDE0;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--admin-text);
+    border: none;
+    white-space: nowrap;
+}
+.table-admin td { vertical-align: middle; font-size: 0.9rem; border-color: var(--admin-border); }
+
+.badge-status {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.35rem 0.7rem;
+    border-radius: 50px;
+}
+.badge-pending { background: #FFF3CD; color: #856404; }
+.badge-confirmed { background: #D1ECF1; color: #0C5460; }
+.badge-processing { background: #CCE5FF; color: #004085; }
+.badge-shipped { background: #E2D5F1; color: #5A3A7A; }
+.badge-delivered, .badge-completed { background: #D4EDDA; color: #155724; }
+.badge-cancelled { background: #F8D7DA; color: #721C24; }
+
+.admin-login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #3D2614, #8B5E3C);
+}
+.admin-login-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.admin-login-card h2 {
+    font-family: var(--font-display);
+    text-align: center;
+    color: #3D2614;
+    margin-bottom: 0.25rem;
+}
+.admin-login-card .sub {
+    text-align: center;
+    color: #7A6352;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 991px) {
+    .admin-sidebar { transform: translateX(-100%); }
+    .admin-sidebar.show { transform: translateX(0); }
+    .admin-main { margin-left: 0; }
+}
